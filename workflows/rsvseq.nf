@@ -57,6 +57,7 @@ include { IRMA                        } from '../modules/local/irma/main'
 include { NEXTCLADE                   } from '../modules/local/nextclade/main'
 include { CSV_CONVERSION              } from '../modules/local/csv_conversion/main'
 include { REPORT                      } from '../modules/local/report/main'
+include { PRIMER_CHECK_RUN             } from '../subworkflows/local/primer_check/main'
 
 /*
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -146,7 +147,6 @@ workflow RSVSEQ {
         Channel.value(params.primer_scheme)
     )
 
-
     //
     // MODULE: CHOPPER
     //  
@@ -154,7 +154,6 @@ workflow RSVSEQ {
     CHOPPER (
         AMPLIGONE.out.primertrimmedfastq
     )
-
 
     
     //
@@ -165,7 +164,6 @@ workflow RSVSEQ {
         CHOPPER.out.chopperfastq,
         ch_irma_external_config
     )
-
 
     //
     // MODULE: NEXTCLADE
@@ -202,6 +200,16 @@ workflow RSVSEQ {
         file(params.input),
         IRMA.out.fasta_report.collect()
     )
+
+    if (params.primer_check) {
+        PRIMER_CHECK_RUN(
+            REPORT.out.multiple_fasta,
+            IRMA.out.amended_consensus.map { meta, fasta -> tuple(meta, fasta, []) },
+            [virus: 'RSV', run_id: params.runid, assays: ['pcr', 'ngs'],
+             ngs_dir: params.primer_check_ngs_dir ?: params.primer_schemes_dir,
+             ngs_scheme: params.primer_scheme ?: '', offline: false]
+        )
+    }
 
 
     //
