@@ -8,22 +8,22 @@ The validated samplesheet is read (`SequenceID` becomes `Sample`; `Barcode` is o
 
 ## Columns
 
-| Column | Meaning, method and source | Limitation |
-|---|---|---|
-| `Sample` | Input `SequenceID`; `!` is replaced with `-` (`bin/report.py`). | Replacement can make IDs collide. |
-| `RunID` | Pipeline run identifier supplied at launch. | Caller supplied; identifies a run, not a specimen. |
-| `Instrument ID` | Sequencing instrument identifier supplied as a parameter. | Not independently validated. |
-| `Date` | Report execution date (`YYYY-MM-DD`) from the container clock. | Not collection/sequencing date; timezone is not recorded. |
-| `Release Version` | Pipeline release label supplied at launch. | Retain commit and container digests too. |
-| `seqName` | Sequence name given to Nextclade. | May differ from `Sample`. |
-| `clade` | Clade assigned against the selected RSV A/B Nextclade dataset. | Dataset-dependent; divergent or mixed samples may be unassigned/misassigned. |
-| `qc.overallScore`, `qc.overallStatus` | Nextclade overall sequence QC score and status. | Summary only; inspect read-level QC. |
-| `totalMissing`, `totalMixed` | Counts of unresolved bases and mixed-base sites. | Dataset/version dependent; artefacts can resemble mixtures. |
-| `totalSubstitutions`, `totalDeletions`, `totalInsertions` | Mutation counts relative to the reference. | Depend on reference, masking and alignment version. |
-| `coverage` | Fraction/percentage of reference covered. | Consensus coverage is not read depth or allele frequency. |
-| `alignmentScore`, `alignmentStart`, `alignmentEnd` | Nextclade alignment quality and coordinate range. | Scores are not comparable across datasets. |
-| `errors`, `warnings` | Nextclade processing and QC messages. | Empty means no message emitted, not error-free. |
-| `substitutions`, `deletions`, `insertions`, `privateNucMutations` | Detailed Nextclade mutation annotations. | Relative to selected reference; may include low-confidence calls. |
+| Column                                                            | Meaning, method and source                                      | Limitation                                                                   |
+| ----------------------------------------------------------------- | --------------------------------------------------------------- | ---------------------------------------------------------------------------- |
+| `Sample`                                                          | Input `SequenceID`; `!` is replaced with `-` (`bin/report.py`). | Replacement can make IDs collide.                                            |
+| `RunID`                                                           | Pipeline run identifier supplied at launch.                     | Caller supplied; identifies a run, not a specimen.                           |
+| `Instrument ID`                                                   | Sequencing instrument identifier supplied as a parameter.       | Not independently validated.                                                 |
+| `Date`                                                            | Report execution date (`YYYY-MM-DD`) from the container clock.  | Not collection/sequencing date; timezone is not recorded.                    |
+| `Release Version`                                                 | Pipeline release label supplied at launch.                      | Retain commit and container digests too.                                     |
+| `seqName`                                                         | Sequence name given to Nextclade.                               | May differ from `Sample`.                                                    |
+| `clade`                                                           | Clade assigned against the selected RSV A/B Nextclade dataset.  | Dataset-dependent; divergent or mixed samples may be unassigned/misassigned. |
+| `qc.overallScore`, `qc.overallStatus`                             | Nextclade overall sequence QC score and status.                 | Summary only; inspect read-level QC.                                         |
+| `totalMissing`, `totalMixed`                                      | Counts of unresolved bases and mixed-base sites.                | Dataset/version dependent; artefacts can resemble mixtures.                  |
+| `totalSubstitutions`, `totalDeletions`, `totalInsertions`         | Mutation counts relative to the reference.                      | Depend on reference, masking and alignment version.                          |
+| `coverage`                                                        | Fraction/percentage of reference covered.                       | Consensus coverage is not read depth or allele frequency.                    |
+| `alignmentScore`, `alignmentStart`, `alignmentEnd`                | Nextclade alignment quality and coordinate range.               | Scores are not comparable across datasets.                                   |
+| `errors`, `warnings`                                              | Nextclade processing and QC messages.                           | Empty means no message emitted, not error-free.                              |
+| `substitutions`, `deletions`, `insertions`, `privateNucMutations` | Detailed Nextclade mutation annotations.                        | Relative to selected reference; may include low-confidence calls.            |
 
 Additional fields are verbatim Nextclade output; consult the matching [Nextclade output documentation](https://docs.nextstrain.org/projects/nextclade/en/stable/user/outputs.html).
 
