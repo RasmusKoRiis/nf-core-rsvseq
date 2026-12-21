@@ -15,10 +15,10 @@ This pipeline processes FASTQ files from Nanopore sequencing of RSV A and B, gen
 
 The pipeline consist of four different worflows listed bellow:
 
-1) RSV A and B FASTQ analysis (human)
-  Alignment of FASTQ and mutation analysis 
-2) RSV A and B FASTA analysis (human-fasta) (under development)
-   Mutation analysis 
+1. RSV A and B FASTQ analysis (human)
+   Alignment of FASTQ and mutation analysis
+2. RSV A and B FASTA analysis (human-fasta) (under development)
+   Mutation analysis
 
 ## Compatibility
 
@@ -29,20 +29,23 @@ The pipeline consist of four different worflows listed bellow:
 
 ### Sample Sheet Preparation
 
-Prepare a sample sheet (CSV or TSV*) in the `assets` folder with the following format:
-* TSV file is not not compulsory
+Prepare a sample sheet (CSV or TSV\*) in the `assets` folder with the following format:
+
+- TSV file is not not compulsory
 
 ```
 PCR-PlatePosition,SequenceID,Barcode,KonsCt
 A1*,sampleID,barcodeID,ct-value*
 ```
-*not compulsory
+
+\*not compulsory
 
 Each row lists a sample to be analyzed. Samples not listed in the sheet will be excluded from the analysis.
 
 ### Directory Structure
 
 #### For FASTQ-analysis
+
 Ensure your directory structure is as follows:
 
 ```
@@ -114,7 +117,6 @@ The output includes:
 - Sequencing statistics (coverage, quality parameters).
 - A report in CSV format.
 - A multiple FASTA file of sequences that passed quality filters.
-
 
 ## Credits
 

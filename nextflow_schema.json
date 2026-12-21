@@ -1,5 +1,5 @@
 {
-    "$schema": "http://json-schema.org/draft-07/schema",
+    "$schema": "https://json-schema.org/draft-07/schema",
     "$id": "https://raw.githubusercontent.com/nf-core/rsvseq/master/nextflow_schema.json",
     "title": "nf-core/rsvseq pipeline parameters",
     "description": "",
@@ -17,6 +17,25 @@
                     "enum": ["legacy", "both", "v2"],
                     "default": "legacy",
                     "description": "Sample CSV headers. Choose both for additional copies in report_v2, or v2 to use the new headers in the normal report directory."
+                },
+                "runid": {
+                    "type": "string",
+                    "default": "Unknown",
+                    "description": "Run identifier shown in the report."
+                },
+                "seq_instrument": {
+                    "type": "string",
+                    "default": "Nanopore-GN_GBX03008",
+                    "description": "Sequencing instrument label shown in the report."
+                },
+                "seq_summary": {
+                    "type": "string",
+                    "description": "Optional sequencing summary."
+                },
+                "release_version": {
+                    "type": "string",
+                    "default": "master",
+                    "description": "Method release label shown in the report."
                 },
                 "input": {
                     "type": "string",

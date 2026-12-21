@@ -1,0 +1,12 @@
+Changes in component 'nf-core/fastqc'
+Changes in 'fastqc/main.nf':
+--- modules/nf-core/fastqc/main.nf
++++ modules/nf-core/fastqc/main.nf
+@@ -1,3 +1,3 @@
+ process FASTQC {
+     tag "$meta.id"
+-    label 'process_medium'
++    label 'process_low'
+
+'modules/nf-core/fastqc/meta.yml' is unchanged
+************************************************************

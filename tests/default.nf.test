@@ -1,0 +1,20 @@
+nextflow_pipeline {
+    name "Sample report exports"
+    script "./report_schema/main.nf"
+
+    test("Publish legacy and v2 side by side") {
+        when {
+            params {
+                outdir = "$outputDir"
+                report_schema = "both"
+            }
+        }
+        then {
+            assert workflow.success
+            assert path("$outputDir/report/RUN.csv").text.startsWith("Sample,RunID,")
+            assert path("$outputDir/report_v2/RUN.csv").text.startsWith("sample_id,run_id,")
+            assert path("$outputDir/report_v2/RUN.csv").text.contains("00068,001,")
+            assert !path("$outputDir/report_v2/versions.yml").exists()
+        }
+    }
+}

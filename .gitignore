@@ -6,3 +6,7 @@ results/
 testing/
 testing*
 *.pyc
+.nf-test*
+.pytest_cache/
+__pycache__/
+null/
