@@ -14,7 +14,7 @@ lint:
 	git ls-files -z -- '*.sh' | xargs -0 -n 1 bash -n
 
 test:
-	$(PYTHON) -m pytest -q tests/test_report_schema.py
+	$(PYTHON) -m pytest -q tests
 
 smoke:
 	nextflow config . -profile test,docker -flat > /dev/null

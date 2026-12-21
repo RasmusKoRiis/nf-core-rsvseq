@@ -2,6 +2,8 @@
 
 ## Sample CSV versions
 
+See [local tests and pre-merge checks](report_testing.md) for the CI commands and import checks.
+
 The default is `--report_schema legacy`. Try `--report_schema both` in a fresh output directory to compare exports before changing an importer.
 
 | Option   | Usual report directory | Extra directory `report_v2/` |
