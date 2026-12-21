@@ -56,6 +56,7 @@ include { CHOPPER                     } from '../modules/local/chopper/main'
 include { IRMA                        } from '../modules/local/irma/main'
 include { NEXTCLADE                   } from '../modules/local/nextclade/main'
 include { CSV_CONVERSION              } from '../modules/local/csv_conversion/main'
+include { REPORT_SCHEMA } from '../modules/local/report_schema/main'
 include { REPORT                      } from '../modules/local/report/main'
 include { PRIMER_CHECK_RUN             } from '../subworkflows/local/primer_check/main'
 
@@ -200,6 +201,14 @@ workflow RSVSEQ {
         file(params.input),
         IRMA.out.fasta_report.collect()
     )
+
+    if (params.report_schema in ['both', 'v2']) {
+        REPORT_SCHEMA(
+            REPORT.out.report,
+            file("$projectDir/bin/report_schema.py", checkIfExists: true),
+            'fastq'
+        )
+    }
 
     if (params.primer_check) {
         PRIMER_CHECK_RUN(

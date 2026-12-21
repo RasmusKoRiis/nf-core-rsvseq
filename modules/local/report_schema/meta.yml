@@ -1,0 +1,22 @@
+name: report_schema
+description: Export a completed sample report with v2 headers
+keywords:
+  - report
+  - csv
+input:
+  - source:
+      type: file
+      description: Legacy sample CSV
+  - adapter:
+      type: file
+      description: Standalone report_schema.py adapter
+  - mode:
+      type: string
+      description: Input format defining the sample identifier
+output:
+  - report:
+      type: file
+      description: CSV in the v2 schema with the original filename
+      pattern: "v2/*.csv"
+authors:
+  - "@RasmusKoRiis"

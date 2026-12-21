@@ -61,6 +61,9 @@ workflow NFCORE_RSVSEQ {
 // See: https://github.com/nf-core/rnaseq/issues/619
 //
 workflow {
+    if (!(params.report_schema in ['legacy', 'both', 'v2'])) {
+        error "Use --report_schema legacy, both or v2."
+    }
     NFCORE_RSVSEQ ()
 }
 

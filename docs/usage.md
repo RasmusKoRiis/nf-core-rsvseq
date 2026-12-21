@@ -1,5 +1,31 @@
 # nf-core/rsvseq: Usage
 
+## Sample CSV versions
+
+The default is `--report_schema legacy`. Try `--report_schema both` in a fresh output directory to compare exports before changing an importer.
+
+| Option   | Usual report directory | Extra directory `report_v2/` |
+| -------- | ---------------------- | ---------------------------- |
+| `legacy` | Original CSV           | None                         |
+| `both`   | Original CSV           | V2 with the same filename    |
+| `v2`     | V2 CSV                 | None                         |
+
+The FASTQ report stays in `report/`. Its `Sample` becomes `sample_id`. A separate `seqName` remains distinct when present.
+
+See the [header mapping](report_schema_v2.md) or [filterable workbook](report_schema_v2.xlsx).
+V2 uses lowercase English names with underscores. Counts end in `_count`, percentages in `_pct` and fractions in `_fraction`.
+The adapter runs after the existing report is complete. It preserves the text it receives, including leading zeros, quoted commas, literal `NA`, empty cells and site-specific columns.
+It cannot recover values already changed upstream. Input files and intermediate tables keep their existing formats.
+
+To convert an existing CSV or make a compatibility copy for an older importer, choose new output filenames. The adapter refuses to overwrite files.
+
+```bash
+python3 bin/report_schema.py RUN.csv RUN.v2.csv --mode fastq
+python3 bin/report_schema.py RUN.v2.csv RUN.compat.csv --mode fastq --to-legacy
+```
+
+Compare both versions in a test copy of each external importer before switching the primary export. Check that the same IDs and values survive either import order.
+
 ## :warning: Please read this documentation on the nf-core website: [https://nf-co.re/rsvseq/usage](https://nf-co.re/rsvseq/usage)
 
 > _Documentation of pipeline parameters is generated automatically from the pipeline schema and can no longer be found in markdown files._
